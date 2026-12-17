@@ -7,8 +7,8 @@ RewriteRule ^index.html$ https://www.futurecx.nl [R=301,L]
 # Page redirects
 
 RewriteCond %{THE_REQUEST} \s/+wrapped\.html[?\s]
-RewriteRule ^wrapped\.html$ /wrapped [R=301,L]
-RewriteRule ^wrapped/$ /wrapped [R=301,L]
+RewriteRule ^wrapped\.html$ https://www.futurecx.nl/wrapped [R=301,L]
+RewriteRule ^wrapped/$ https://www.futurecx.nl/wrapped [R=301,L]
 RewriteRule ^wrapped$ wrapped.html [L]
 
 RedirectMatch 301 /capability-model-cx/capability-model-cx.html /models/capability-model-cx.html
