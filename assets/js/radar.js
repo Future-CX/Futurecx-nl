@@ -267,12 +267,10 @@ function drawRadar(trends) {
   const cardSummary = document.getElementById('cardSummary');
   const cardSources = document.getElementById('cardSources');
   const cardClose = document.getElementById('cardClose');
-  let hoverId = null;
   let selectedId = null;
 
   function showTooltipFor(t, evtTarget, evt) {
     if (!t) return;
-    hoverId = t.id;
     tooltip.innerHTML = `<span class="stage">${t.stage}</span><span class="title">${t.name}</span>`;
     tooltip.style.display = 'block';
     tooltip.setAttribute('aria-hidden', 'false');
@@ -281,7 +279,6 @@ function drawRadar(trends) {
   function hideTooltip() {
     tooltip.style.display = 'none';
     tooltip.setAttribute('aria-hidden', 'true');
-    hoverId = null;
   }
   function positionTooltip(evt) {
     const pad = 12;
