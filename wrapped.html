@@ -11,7 +11,7 @@
     <meta property="og:locale" content="nl_NL" />
     <meta property="og:site_name" content="Future CX" />
     <meta property="og:title" content="2026 Wrapped | Martijn van Deel" />
-    <meta property="og:description" content="Van de eerste lancering bij Bidfood tot een nieuwe rol bij Veneta. En hoe AI mijn manier van werken als architect veranderde." />
+    <meta property="og:description" content="De architectuur achter de webshop van Bidfood, mijn nieuwe rol bij Veneta en hoe AI mijn manier van werken veranderde." />
     <meta property="og:url" content="https://www.futurecx.nl/wrapped" />
     <meta property="og:image" content="https://www.futurecx.nl/assets/img/profile/profile-full.jpg" />
     <meta property="og:image:alt" content="Portret van Martijn van Deel" />
@@ -102,6 +102,43 @@
           font-size: 8rem;
         }
       }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+        .wrapped-story li > div,
+        main .btn {
+          transition:
+            transform 250ms ease,
+            box-shadow 250ms ease;
+        }
+        .wrapped-story li > div:hover,
+        main .btn:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 4px 0 #ffc000;
+        }
+        @supports (animation-timeline: scroll()) {
+          body::before {
+            content: '';
+            position: fixed;
+            inset: 0 0 auto;
+            height: 4px;
+            background: #ffc000;
+            z-index: 1030;
+            transform-origin: left;
+            animation: reading-progress linear both;
+            animation-timeline: scroll(root);
+          }
+          @keyframes reading-progress {
+            from {
+              transform: scaleX(0);
+            }
+            to {
+              transform: scaleX(1);
+            }
+          }
+        }
+      }
     </style>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4R2D7JRCEJ"></script>
     <script>
@@ -148,34 +185,55 @@
       <section id="terugblik" class="container py-5" aria-labelledby="terugblik-titel">
         <div class="row g-4 py-lg-4">
           <div class="col-lg-4">
-            <h2 id="terugblik-titel" class="display-6 mb-0">In fases live bij Bidfood</h2>
+            <h2 id="terugblik-titel" class="display-6 mb-3">Bidfood</h2>
+            <img src="/assets/img/brands/logo-bidfood.svg" class="img-fluid bg-white rounded-3 p-3" width="240" height="66" alt="" />
           </div>
           <div class="col-lg-8">
             <div class="wrapped-story fs-lg">
               <p>
-                Bij Bidfood Nederland ging mijn opdracht in 2026 verder met de uitrol van het nieuwe B2B-e-commerceplatform. Samen met collega’s en partners bouwde ik aan de webshop en aan het
-                IT-landschap erachter. In maart ging het platform live voor de eerste groep klanten. In juni breidden we de uitrol uit.
+                Bij Bidfood Nederland werkte ik samen met collega’s en partners aan het nieuwe B2B-e-commerceplatform. Ik bracht in kaart hoe de systemen achter de webshop samenwerken en welke
+                gegevens ze uitwisselen.
               </p>
-              <dl class="row g-3 my-4">
-                <div class="col-6">
-                  <div class="h-100 bg-secondary rounded-3 p-3 p-md-4">
-                    <dt class="mb-2"><time datetime="2026-03">Maart</time></dt>
-                    <dd class="wrapped-metric fw-bold text-dark mb-1">2%</dd>
-                    <dd class="fs-base mb-0">van de klanten</dd>
+              <h3 class="h4 mt-4 mb-3" lang="en">Bidfood Architecture</h3>
+              <ul class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 list-unstyled mb-4">
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">11</strong>
+                    diagrammen van de oplossingsarchitectuur gemaakt
                   </div>
-                </div>
-                <div class="col-6">
-                  <div class="h-100 bg-secondary rounded-3 p-3 p-md-4">
-                    <dt class="mb-2"><time datetime="2026-06">Juni</time></dt>
-                    <dd class="wrapped-metric fw-bold text-dark mb-1">10%</dd>
-                    <dd class="fs-base mb-0">van de klanten</dd>
+                </li>
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">23</strong>
+                    Architecture Decision Records opgesteld
                   </div>
-                </div>
-              </dl>
-              <p>
-                De webshop was het zichtbare resultaat. Ik vond vooral het werk erachter interessant, omdat het vroeg om afstemming tussen teams, leveranciers en verschillende bedrijfsonderdelen. Na
-                twee jaar nam ik afscheid van Bidfood, trots op wat we samen hadden neergezet.
-              </p>
+                </li>
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">41</strong>
+                    business capabilities in kaart gebracht
+                  </div>
+                </li>
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">19</strong>
+                    ontwerpen voor de data-architectuur uitgewerkt
+                  </div>
+                </li>
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">63</strong>
+                    integratieontwerpen uitgewerkt
+                  </div>
+                </li>
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">37</strong>
+                    principes voor architectuur, integratie en data opgesteld
+                  </div>
+                </li>
+              </ul>
+              <p>Ik kijk met trots terug op wat we samen hebben gebouwd. Dank aan alle collega’s en partners bij Bidfood voor de samenwerking en de goede gesprekken.</p>
               <a href="https://nl.linkedin.com/posts/jmvandeel_na-twee-mooie-en-leerzame-jaren-neem-ik-afscheid-activity-7509155414261776385-ZQnO" target="_blank" rel="noopener noreferrer"
                 >Mijn afscheid van Bidfood op LinkedIn</a
               >
@@ -184,11 +242,12 @@
         </div>
       </section>
 
-      <section class="bg-secondary py-5" aria-labelledby="veneta-titel">
+      <section id="veneta" class="bg-secondary py-5" aria-labelledby="veneta-titel">
         <div class="container">
           <div class="row g-4 py-lg-4">
             <div class="col-lg-4">
-              <h2 id="veneta-titel" class="display-6 mb-0">Een nieuwe rol bij Veneta</h2>
+              <h2 id="veneta-titel" class="display-6 mb-3">Veneta</h2>
+              <img src="/assets/img/brands/logo-veneta.svg" class="img-fluid bg-white rounded-3 p-3" width="240" height="27" alt="" />
             </div>
             <div class="col-lg-8">
               <div class="wrapped-story fs-lg">
@@ -258,5 +317,58 @@
         <p class="fs-sm text-muted mb-0">© 2026 Future CX by Martijn van Deel <span class="d-inline-block ms-sm-3">KVK 86444042 · Btw NL86 3969 379 B01</span></p>
       </div>
     </footer>
+    <script>
+      (() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (reducedMotion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+        function countUp(metric, delay) {
+          const value = Number(metric.textContent);
+          const start = performance.now() + delay;
+          metric.setAttribute('aria-label', metric.textContent);
+          function update(now) {
+            const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 950));
+            metric.textContent = Math.round(value * (1 - (1 - progress) ** 3));
+            if (progress < 1) requestAnimationFrame(update);
+          }
+          requestAnimationFrame(update);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+          let delay = 0;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const element = entry.target;
+            observer.unobserve(element);
+            if (reducedMotion.matches || element.contains(document.activeElement)) continue;
+
+            const metric = element.querySelector('.wrapped-metric');
+            const from = { opacity: 0, transform: 'translateY(28px)' };
+            const to = { opacity: 1, transform: 'none' };
+            if (metric) {
+              from.transform = 'translateY(24px) scale(0.92)';
+              countUp(metric, delay);
+            } else if (element.matches('.wrapped-portrait')) {
+              from.clipPath = 'inset(100% 0 0 0)';
+              to.clipPath = 'inset(0)';
+              from.transform = 'scale(1.05)';
+            } else if (element.matches('h1, h2, img')) {
+              from.transform = 'translateX(-22px)';
+            }
+            const animation = element.animate([from, to], {
+              duration: 720,
+              delay,
+              easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+              fill: 'backwards',
+            });
+            element.addEventListener('focusin', () => animation.finish(), { once: true });
+            delay = Math.min(delay + 85, 340);
+          }
+        });
+
+        const targets = '.wrapped-hero .col-md-7 > *, .wrapped-portrait, main h2, main h2 + img, .wrapped-story > :not(.row), .wrapped-story .row > li, footer > .container';
+        document.querySelectorAll(targets).forEach((element) => observer.observe(element));
+      })();
+    </script>
   </body>
 </html>
