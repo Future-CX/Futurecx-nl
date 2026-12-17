@@ -20,7 +20,8 @@ const GenerateSitemap = async () => {
     filename = filename.replace(/\\/g, '/');
     datetime = datetime.toISOString().split('T')[0];
 
-    sitemap += getSitemapUrl(domain + filename, datetime);
+    const publicPath = filename === 'wrapped.html' ? 'wrapped' : filename;
+    sitemap += getSitemapUrl(domain + publicPath, datetime);
   });
 
   sitemap += '</urlset>';
