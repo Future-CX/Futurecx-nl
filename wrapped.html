@@ -71,6 +71,29 @@
       .wrapped-story {
         max-width: 72ch;
       }
+      .wrapped-games li {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.4rem 1rem;
+      }
+      .wrapped-games li + li {
+        margin-top: 1rem;
+      }
+      .wrapped-warcraft {
+        color: #82e4be;
+      }
+      .wrapped-track {
+        grid-column: 1 / -1;
+        background: #ffffff26;
+        border-radius: 1rem;
+      }
+      .wrapped-track span {
+        display: block;
+        height: 0.625rem;
+        border-radius: inherit;
+        background: currentColor;
+        transform-origin: left;
+      }
       .wrapped-brand,
       .footer a {
         color: #725400;
@@ -92,6 +115,14 @@
         line-height: 1;
         letter-spacing: -0.06em;
       }
+      .wrapped-tokens {
+        container-type: inline-size;
+      }
+      .wrapped-tokens .wrapped-metric {
+        font-size: 2rem;
+        font-size: min(13cqi, 4.5rem);
+        font-variant-numeric: tabular-nums;
+      }
       @media (min-width: 768px) {
         .wrapped-title {
           font-size: 6rem;
@@ -100,6 +131,33 @@
       @media (min-width: 1200px) {
         .wrapped-title {
           font-size: 8rem;
+        }
+      }
+      .wrapped-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.75rem 1.25rem;
+        background: #1a242e;
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      .wrapped-keywords .highlight {
+        color: #ffc000;
+        font-size: 1.75rem;
+      }
+      @media (min-width: 576px) {
+        .wrapped-keywords {
+          font-size: 1.5rem;
+        }
+        .wrapped-keywords .highlight {
+          font-size: 2.5rem;
         }
       }
       @media (prefers-reduced-motion: no-preference) {
@@ -171,7 +229,7 @@
               <p class="text-white fs-lg mb-4">Martijn van Deel</p>
               <h1 id="wrapped-title" class="wrapped-title mb-4">2026 <span>Wrapped</span></h1>
               <p class="wrapped-intro fs-xl mb-4">Een nieuw platform bij Bidfood, een nieuwe rol bij Veneta en een andere manier van werken met AI.</p>
-              <a href="#terugblik" class="btn btn-primary">Lees mijn terugblik <span class="ms-2" aria-hidden="true">↓</span></a>
+              <a href="#future-cx" class="btn btn-primary">Lees mijn terugblik <span class="ms-2" aria-hidden="true">↓</span></a>
             </div>
             <div class="col-md-5">
               <figure class="wrapped-portrait overflow-hidden rounded-top-3 mb-0">
@@ -182,7 +240,110 @@
         </div>
       </section>
 
-      <section id="terugblik" class="container py-5" aria-labelledby="terugblik-titel">
+      <section id="future-cx" class="bg-secondary py-5" aria-labelledby="future-cx-titel">
+        <div id="terugblik" class="container">
+          <div class="row g-4 py-lg-4">
+            <div class="col-lg-4">
+              <h2 id="future-cx-titel" class="display-6 mb-3">Future CX</h2>
+              <img src="/assets/img/logo/logo-futurecx.svg" class="img-fluid wrapped-hero rounded-3 p-3" width="240" height="65" alt="" />
+            </div>
+            <div class="col-lg-8">
+              <div class="wrapped-story fs-lg">
+                <h3 class="h4 mb-3">Future CX en de AI Architecture Toolkit in cijfers</h3>
+                <ul class="row row-cols-1 row-cols-sm-2 g-3 list-unstyled mb-3">
+                  <li class="col">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">996</strong>
+                      actieve gebruikers, per site geteld
+                    </div>
+                  </li>
+                  <li class="col">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">2.070</strong>
+                      paginaweergaven op beide websites
+                    </div>
+                  </li>
+                  <li class="col">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">270</strong>
+                      GitHub-commits in beide projecten in 2026
+                    </div>
+                  </li>
+                  <li class="col">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">98</strong>
+                      opgeloste Dependabot-meldingen
+                    </div>
+                  </li>
+                </ul>
+
+                <h3 id="ai-titel" class="h4 mt-5 mb-3">Hoe AI mijn werk veranderde</h3>
+                <p>
+                  In 2026 ontwikkelde ik een AI-first werkwijze. Ik zet AI al in bij het ordenen van de context en het voorbereiden van een ontwerp. Met herbruikbare skills en agents maak en onderhoud
+                  ik architectuurdocumenten, diagrammen en ontwerpbesluiten.
+                </p>
+                <p>
+                  Een concreet voorbeeld is de controle of een solution design of integratieontwerp aansluit op de enterprise-architectuur en de afgesproken principes. Ik heb de skills die ik daarvoor
+                  gebruik gepubliceerd in de AI Architecture Toolkit. Zo kan ik mijn werk beter organiseren, sneller iets opleveren en gerichter reviewen.
+                </p>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <a href="https://www.architecturetoolkit.ai/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Bekijk de AI Architecture Toolkit</a>
+                  <a href="https://www.linkedin.com/posts/jmvandeel_am-i-using-ai-in-my-day-to-day-work-yes-activity-7466065151222239232-eTKC" target="_blank" rel="noopener noreferrer"
+                    >Mijn LinkedIn-post over de toolkit</a
+                  >
+                </div>
+
+                <h3 id="codex-gebruik" class="h4 mt-5 mb-3">Mijn drukste dag met AI</h3>
+                <p>
+                  Op donderdag 13 augustus 2026 stuurde ik <strong>183 prompts</strong> in zeven sessies. De eerste om 09.31 uur, de laatste om 23.23 uur. Die dag begon ook de sessie met de meeste
+                  prompts. Toen ik op 16 augustus klaar was, stond de teller op 224.
+                </p>
+                <h4 class="h5 mt-4 mb-2">Mijn AI-gebruik in cijfers</h4>
+                <ul class="row g-3 list-unstyled mb-4">
+                  <li class="col-12">
+                    <div class="wrapped-tokens wrapped-hero rounded-3 p-3 p-md-4 text-white fs-base">
+                      <strong class="wrapped-metric d-block text-primary mb-2">11.767.890.531</strong>
+                      tokens verwerkt
+                    </div>
+                  </li>
+                  <li class="col-sm-6">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">7.530</strong>
+                      prompts
+                    </div>
+                  </li>
+                  <li class="col-sm-6">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">391</strong>
+                      sessies
+                    </div>
+                  </li>
+                  <li class="col-md-4">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">204</strong>
+                      actieve dagen
+                    </div>
+                  </li>
+                  <li class="col-md-4">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">16</strong>
+                      modellen
+                    </div>
+                  </li>
+                  <li class="col-md-4">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">36,9</strong>
+                      prompts per actieve dag
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bidfood" class="container py-5" aria-labelledby="terugblik-titel">
         <div class="row g-4 py-lg-4">
           <div class="col-lg-4">
             <h2 id="terugblik-titel" class="display-6 mb-3">Bidfood</h2>
@@ -233,6 +394,17 @@
                   </div>
                 </li>
               </ul>
+              <ul class="wrapped-keywords list-unstyled rounded-3 overflow-hidden p-4 py-sm-5 my-4" aria-label="Mijn werk bij Bidfood in negen trefwoorden">
+                <li>Webshop</li>
+                <li class="highlight">B2B-commerce</li>
+                <li>API’s</li>
+                <li>Business capabilities</li>
+                <li class="highlight">Integraties</li>
+                <li>IT-landschap</li>
+                <li class="highlight">Data-architectuur</li>
+                <li>Ontwerpbesluiten</li>
+                <li>Samenwerking</li>
+              </ul>
               <p>Ik kijk met trots terug op wat we samen hebben gebouwd. Dank aan alle collega’s en partners bij Bidfood voor de samenwerking en de goede gesprekken.</p>
               <a href="https://nl.linkedin.com/posts/jmvandeel_na-twee-mooie-en-leerzame-jaren-neem-ik-afscheid-activity-7509155414261776385-ZQnO" target="_blank" rel="noopener noreferrer"
                 >Mijn afscheid van Bidfood op LinkedIn</a
@@ -259,6 +431,63 @@
                   In mijn eerste maand zag ik hoe collega’s AI al inzetten bij softwareontwikkeling. Dat gaf me een vertrekpunt voor de volgende stap. Ik presenteerde mijn visie op een Software
                   Factory, waarin AI-agents, geautomatiseerde tests en kwaliteitscontroles een plek krijgen in het hele ontwikkelproces.
                 </p>
+                <h3 class="h4 mt-4 mb-3">Mijn eerste maanden bij Veneta in cijfers</h3>
+                <p>Van 1 oktober tot en met 18 december 2026 stonden onder meer deze afspraken in mijn agenda.</p>
+                <ul class="row g-3 list-unstyled mb-4">
+                  <li class="col-12">
+                    <div class="wrapped-hero rounded-3 p-3 p-md-4 text-white fs-base d-flex flex-column flex-sm-row gap-3">
+                      <div class="flex-fill">
+                        <strong class="wrapped-metric d-block text-primary mb-2">286</strong>
+                        overleggen
+                      </div>
+                      <div class="flex-fill">
+                        <strong class="wrapped-metric d-block text-primary mb-2">211,5</strong>
+                        uur vergadertijd
+                      </div>
+                    </div>
+                  </li>
+                  <li class="col-sm-6">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">62</strong>
+                      afspraken met AI in de titel
+                    </div>
+                  </li>
+                  <li class="col-sm-6">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">27</strong>
+                      kennismakingen
+                    </div>
+                  </li>
+                  <li class="col-md-4">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">21</strong>
+                      teamreviews
+                    </div>
+                  </li>
+                  <li class="col-md-4">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">17</strong>
+                      check-ins voor Black Friday
+                    </div>
+                  </li>
+                  <li class="col-md-4">
+                    <div class="h-100 bg-body rounded-3 p-3 fs-base">
+                      <strong class="wrapped-metric d-block text-dark mb-2">4</strong>
+                      sessies over de Software Factory
+                    </div>
+                  </li>
+                </ul>
+                <ul class="wrapped-keywords list-unstyled rounded-3 overflow-hidden p-4 py-sm-5 my-4" aria-label="Mijn eerste maanden bij Veneta in negen trefwoorden">
+                  <li>Onboarding</li>
+                  <li class="highlight">Black Friday</li>
+                  <li>Kerstfeest</li>
+                  <li>Sinterklaasfeest</li>
+                  <li class="highlight">Software Factory</li>
+                  <li>Security-incidenten</li>
+                  <li class="highlight">AI voor iedereen</li>
+                  <li>Contracten</li>
+                  <li>IT Strategie</li>
+                </ul>
                 <ul class="list-unstyled d-flex flex-wrap gap-3 mb-0">
                   <li>
                     <a href="https://nl.linkedin.com/posts/jmvandeel_gestart-als-it-manager-engineering-platform-activity-7511756086547288066-Ysx2" target="_blank" rel="noopener noreferrer"
@@ -277,27 +506,125 @@
         </div>
       </section>
 
-      <section class="container py-5" aria-labelledby="ai-titel">
+      <section id="persoonlijk" class="container py-5" aria-labelledby="persoonlijk-titel">
         <div class="row g-4 py-lg-4">
           <div class="col-lg-4">
-            <h2 id="ai-titel" class="display-6 mb-0">Hoe AI mijn werk veranderde</h2>
+            <h2 id="persoonlijk-titel" class="display-6 mb-0">Persoonlijk</h2>
           </div>
           <div class="col-lg-8">
             <div class="wrapped-story fs-lg">
-              <p>
-                In 2026 ontwikkelde ik een AI-first werkwijze. Ik zet AI al in bij het ordenen van de context en het voorbereiden van een ontwerp. Met herbruikbare skills en agents maak en onderhoud
-                ik architectuurdocumenten, diagrammen en ontwerpbesluiten.
-              </p>
-              <p>
-                Een concreet voorbeeld is de controle of een solution design of integratieontwerp aansluit op de enterprise-architectuur en de afgesproken principes. Ik heb de skills die ik daarvoor
-                gebruik gepubliceerd in de AI Architecture Toolkit. Zo kan ik mijn werk beter organiseren, sneller iets opleveren en gerichter reviewen.
-              </p>
-              <div class="d-flex flex-wrap align-items-center gap-3">
-                <a href="https://www.architecturetoolkit.ai/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Bekijk de AI Architecture Toolkit</a>
-                <a href="https://www.linkedin.com/posts/jmvandeel_am-i-using-ai-in-my-day-to-day-work-yes-activity-7466065151222239232-eTKC" target="_blank" rel="noopener noreferrer"
-                  >Mijn LinkedIn-post over de toolkit</a
-                >
+              <h3 class="h4 mb-3">Nieuwe auto</h3>
+              <img
+                src="/assets/img/profile/bmw-ix3-mvandeel.png"
+                class="img-fluid d-block mb-4"
+                width="1551"
+                height="1014"
+                alt="Lichtgrijze BMW iX3 Neue Klasse met kenteken MVANDEEL"
+                loading="lazy"
+              />
+              <ul class="row row-cols-1 row-cols-sm-2 g-3 list-unstyled mb-4">
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">24.462</strong>
+                    KM totaal
+                  </div>
+                </li>
+                <li class="col">
+                  <div class="h-100 bg-secondary rounded-3 p-3 fs-base">
+                    <strong class="wrapped-metric d-block text-dark mb-2">2.696</strong>
+                    km zomervakantie roadtrip Zuid-Frankrijk
+                  </div>
+                </li>
+              </ul>
+
+              <h3 class="h4 mt-5 mb-3">Mijn werk-privébalans</h3>
+              <div class="wrapped-hero rounded-3 p-3 p-md-4 text-white mb-3">
+                <div class="row g-0 fw-bold">
+                  <span class="col text-primary">22,1% <span class="d-block d-sm-inline">werk</span></span>
+                  <span class="col text-center" style="color: #9dc5ff">33,3% <span class="d-block d-sm-inline">slaap</span></span>
+                  <span class="col text-end">44,6% <span class="d-block d-sm-inline">privé</span></span>
+                </div>
+                <div class="d-flex rounded-pill overflow-hidden bg-white my-3" aria-hidden="true">
+                  <span class="bg-primary" style="width: 22.1%; height: 0.75rem"></span>
+                  <span style="width: 33.3%; background-color: #9dc5ff"></span>
+                </div>
+                <div class="row g-0 fs-base">
+                  <span class="col">1.932 uur</span>
+                  <span class="col text-center">2.920 uur</span>
+                  <span class="col text-end">3.908 uur</span>
+                </div>
               </div>
+
+              <h3 class="h4 mt-5 mb-3">Tijd voor een nieuwe sport</h3>
+              <div class="d-flex align-items-center justify-content-between bg-secondary rounded-3 p-3 fs-base mb-4">
+                <div>
+                  <strong class="wrapped-metric d-block text-dark mb-2">39</strong>
+                  uur CrossFit
+                </div>
+                <svg class="text-primary me-sm-2 flex-shrink-0" style="width: 40px; height: 40px" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <g transform="rotate(-40 32 32)">
+                    <rect x="2" y="29" width="60" height="6" rx="2" />
+                    <rect x="7" y="21" width="6" height="22" rx="2" />
+                    <rect x="15" y="16" width="8" height="32" rx="3" />
+                    <rect x="41" y="16" width="8" height="32" rx="3" />
+                    <rect x="51" y="21" width="6" height="22" rx="2" />
+                  </g>
+                </svg>
+              </div>
+              <p>Ik trainde een uur per week tot mijn laatste training op 1 oktober. Voor 2027 zoek ik een nieuwe sport. Welke zou ik eens moeten proberen?</p>
+
+              <h3 id="gaming" class="h4 mt-5 mb-3">Gaming</h3>
+              <div class="bg-secondary rounded-3 p-3 fs-base mb-4">
+                <strong class="wrapped-metric d-block text-dark mb-2">241</strong>
+                uur gespeeld in totaal
+              </div>
+              <div class="wrapped-games wrapped-hero rounded-3 p-3 p-md-4 text-white fs-base mb-5">
+                <h4 class="h5 text-white mb-2">Mijn speeltijd per game</h4>
+                <div class="d-flex flex-wrap gap-3 fw-bold fs-sm mb-4">
+                  <span class="text-primary">Steam · 8 games</span>
+                  <span style="color: #9dc5ff">PlayStation · 1 game</span>
+                  <span class="wrapped-warcraft">Warcraft · 3 games</span>
+                </div>
+                <ul class="list-unstyled mb-0" aria-label="Mijn games in 2026">
+                  <li>
+                    <span>Satisfactory <span class="d-inline-block fs-sm text-primary">105 uur (264 uur totaal)</span></span>
+                    <strong>44%</strong>
+                    <span class="wrapped-track text-primary" aria-hidden="true"><span style="width: 44%"></span></span>
+                  </li>
+                  <li>
+                    <span>No Man’s Sky <span class="d-inline-block fs-sm text-primary">44 uur (87 uur totaal)</span></span>
+                    <strong>18%</strong>
+                    <span class="wrapped-track text-primary" aria-hidden="true"><span style="width: 18%"></span></span>
+                  </li>
+                  <li>
+                    <span>Dune: Awakening <span class="d-inline-block fs-sm text-primary">35 uur (173 uur totaal)</span></span>
+                    <strong>14%</strong>
+                    <span class="wrapped-track text-primary" aria-hidden="true"><span style="width: 14%"></span></span>
+                  </li>
+                  <li>
+                    <span>Clair Obscur: Expedition 33 <span class="d-inline-block fs-sm" style="color: #9dc5ff">PlayStation · 24 uur</span></span>
+                    <strong>10%</strong>
+                    <span class="wrapped-track" style="color: #9dc5ff" aria-hidden="true"><span style="width: 10%"></span></span>
+                  </li>
+                  <li>
+                    <span>StarRupture <span class="d-inline-block fs-sm text-primary">23 uur (58 uur totaal)</span></span>
+                    <strong>10%</strong>
+                    <span class="wrapped-track text-primary" aria-hidden="true"><span style="width: 10%"></span></span>
+                  </li>
+                  <li>
+                    <span>Subnautica 2 <span class="d-inline-block fs-sm text-primary">11 uur (11 uur totaal)</span></span>
+                    <strong>4%</strong>
+                    <span class="wrapped-track text-primary" aria-hidden="true"><span style="width: 4%"></span></span>
+                  </li>
+                  <li class="text-primary">Overige 3 Steam-games</li>
+                  <li class="wrapped-warcraft">World of Warcraft</li>
+                  <li class="wrapped-warcraft">World of Warcraft Forever</li>
+                  <li class="wrapped-warcraft">Warcraft 3</li>
+                </ul>
+              </div>
+
+              <p>Dank aan iedereen met wie ik dit jaar heb samengewerkt, ideeën heb uitgewisseld en vooral ook veel heb gelachen.</p>
+              <p class="h4 mb-0">Martijn</p>
             </div>
           </div>
         </div>
@@ -323,12 +650,14 @@
         if (reducedMotion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
         function countUp(metric, delay) {
-          const value = Number(metric.textContent);
+          const value = Number(metric.textContent.replaceAll('.', '').replace(',', '.'));
+          const decimals = metric.textContent.split(',')[1]?.length ?? 0;
+          const formatCount = new Intl.NumberFormat('nl-NL', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
           const start = performance.now() + delay;
           metric.setAttribute('aria-label', metric.textContent);
           function update(now) {
             const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 950));
-            metric.textContent = Math.round(value * (1 - (1 - progress) ** 3));
+            metric.textContent = formatCount.format(value * (1 - (1 - progress) ** 3));
             if (progress < 1) requestAnimationFrame(update);
           }
           requestAnimationFrame(update);
@@ -342,12 +671,37 @@
             observer.unobserve(element);
             if (reducedMotion.matches || element.contains(document.activeElement)) continue;
 
-            const metric = element.querySelector('.wrapped-metric');
+            if (element.matches('.wrapped-keywords')) {
+              element.querySelectorAll('li').forEach((word, index) => {
+                word.animate(
+                  [
+                    { opacity: 0, transform: 'translateY(1em) scale(0.75)' },
+                    { opacity: 1, transform: 'translateY(-0.08em) scale(1.05)', offset: 0.7 },
+                    { opacity: 1, transform: 'none' },
+                  ],
+                  { duration: 550, delay: index * 190, easing: 'ease-out', fill: 'backwards' }
+                );
+              });
+              continue;
+            }
+
+            if (element.matches('.wrapped-games')) {
+              element.querySelectorAll('.wrapped-track span').forEach((bar, index) => {
+                bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+                  duration: 900,
+                  delay: delay + 150 + index * 100,
+                  easing: 'ease-out',
+                  fill: 'backwards',
+                });
+              });
+            }
+
+            const metrics = element.querySelectorAll('.wrapped-metric');
             const from = { opacity: 0, transform: 'translateY(28px)' };
             const to = { opacity: 1, transform: 'none' };
-            if (metric) {
+            if (metrics.length) {
               from.transform = 'translateY(24px) scale(0.92)';
-              countUp(metric, delay);
+              metrics.forEach((metric) => countUp(metric, delay));
             } else if (element.matches('.wrapped-portrait')) {
               from.clipPath = 'inset(100% 0 0 0)';
               to.clipPath = 'inset(0)';
