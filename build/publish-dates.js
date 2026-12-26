@@ -9,7 +9,7 @@ const fs = require('fs');
 const configureLogger = require('./logger');
 const log = configureLogger('Dates');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const ROOT = process.cwd();
 
@@ -23,14 +23,20 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-function gitCreatedISO(filePath) {
+function gitForFile(filePath, ...args) {
   try {
-    const cmd = `git log --diff-filter=A --follow --format=%aI -1 -- ${JSON.stringify(filePath)}`;
-    const out = execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const out = execFileSync('git', ['--literal-pathspecs', ...args, '--', filePath], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
     return out || null;
   } catch {
     return null;
   }
+}
+
+function gitCreatedISO(filePath) {
+  return gitForFile(filePath, 'log', '--diff-filter=A', '--follow', '--format=%aI', '-1');
 }
 
 function fsBirthISO(filePath) {
@@ -44,13 +50,7 @@ function fsBirthISO(filePath) {
 }
 
 function gitModifiedISO(filePath) {
-  try {
-    const cmd = `git log --format=%aI -1 -- ${JSON.stringify(filePath)}`;
-    const out = execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    return out || null;
-  } catch {
-    return null;
-  }
+  return gitForFile(filePath, 'log', '--format=%aI', '-1');
 }
 
 function fsMtimeISO(filePath) {
@@ -63,15 +63,7 @@ function fsMtimeISO(filePath) {
 }
 
 function hasUncommittedGitChanges(filePath) {
-  try {
-    const out = execSync(`git status --porcelain -- ${JSON.stringify(filePath)}`, {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-    return out.length > 0;
-  } catch {
-    return false;
-  }
+  return Boolean(gitForFile(filePath, 'status', '--porcelain'));
 }
 
 // function extractExistingDateModified(html) {
