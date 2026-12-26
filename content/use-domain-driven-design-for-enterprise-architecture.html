@@ -131,15 +131,7 @@
       }
     </style>
     <script src="/assets/js/theme-switcher.js"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4R2D7JRCEJ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-4R2D7JRCEJ');
-    </script>
+    <script defer src="/assets/js/consent.js" data-analytics></script>
     <script>
       (function () {
         window.onload = function () {
@@ -389,6 +381,7 @@
                 <div class="col-12 pb-2">
                   <label for="message" class="form-label fs-base">Message</label>
                   <textarea id="Message" name="Message" class="form-control form-control-lg" rows="3" required></textarea>
+                  <p class="form-text mb-0">I use your details to reply to your message. Read the <a href="/privacy.html#contact">privacy policy</a>.</p>
                   <div class="invalid-feedback">Please provide a message!</div>
                 </div>
                 <div class="col-12">
@@ -460,6 +453,10 @@
             <p class="text-center text-md-start text-muted">IBAN: NL46 RABO 0197 6522 47</p>
           </div>
         </div>
+      </div>
+      <div class="text-center py-3 fs-sm">
+        <a class="text-body text-decoration-underline" href="/privacy.html">Privacy policy</a>
+        <button type="button" class="btn btn-link btn-sm text-body text-decoration-underline" data-cookie-settings hidden>Cookie settings</button>
       </div>
     </footer>
     <a href="#top" class="btn-scroll-top" data-scroll>
