@@ -16,6 +16,25 @@ TEMP = ".futurecx-deploy-upload"
 DIRECTORIES = {"assets", "content", "data", "functions", "linkedin", "models"}
 
 
+class DeploymentFTP(ftplib.FTP_TLS):
+    """Offer the authenticated control session on every FTPS data connection."""
+
+    def ntransfercmd(self, cmd, rest=None):
+        if not self._prot_p:
+            raise RuntimeError("FTPS data protection is required")
+        # FTP_TLS normally wraps the data socket without offering a session.
+        # Start with FTP's raw socket so it is wrapped exactly once.
+        conn, size = ftplib.FTP.ntransfercmd(self, cmd, rest)
+        try:
+            secured = self.context.wrap_socket(
+                conn, server_hostname=self.host, session=self.sock.session
+            )
+        except Exception:
+            conn.close()
+            raise
+        return secured, size
+
+
 def public(name):
     if name == ".htaccess":
         return True
@@ -119,7 +138,7 @@ def sync(ftp, current):
 
 if __name__ == "__main__":
     site = inventory()
-    with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=60) as client:
+    with DeploymentFTP(context=ssl.create_default_context(), timeout=60) as client:
         client.connect(os.environ["FTP_HOST"])
         client.login(os.environ["FTP_USER"], os.environ["FTP_PASSWORD"])
         client.prot_p()
