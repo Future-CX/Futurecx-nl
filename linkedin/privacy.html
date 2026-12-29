@@ -44,22 +44,75 @@
       <div class="row justify-content-center">
         <div class="col-lg-9 col-xl-8">
           <h1 class="display-5">LinkedIn integration privacy policy</h1>
-          <p class="text-muted">Last updated <time datetime="2026-12-26">26 December 2026</time></p>
+          <p class="text-muted">Last updated <time datetime="2026-12-29">29 December 2026</time></p>
           <p class="fs-lg">
-            This policy applies when you connect your LinkedIn account to a Future CX app that links to this page. I’m Martijn van Deel, responsible for how Future CX (KVK 86444042) handles your data.
+            I’m Martijn van Deel, responsible for how Future CX (KVK 86444042) handles your data. This policy covers people who connect LinkedIn to a Future CX app and people whose posts or profile
+            details appear in my professional network.
           </p>
           <section id="myagents" aria-labelledby="myagents-title" class="my-4">
             <h2 class="h3" id="myagents-title">MyAgents – LinkedIn Data Portability</h2>
-            <p>MyAgents is a personal productivity app that uses LinkedIn’s Member Data Portability API to retrieve links to posts you’ve saved on LinkedIn so you can review them privately.</p>
-            <p>
-              MyAgents processes saved post URLs and associated technical metadata on Microsoft Azure infrastructure in Sweden. MyAgents does not share LinkedIn content with external AI providers or
-              use it for automated publishing.
-            </p>
+            <p>MyAgents uses LinkedIn’s Member Data Portability API to retrieve saved post links, connections and invitation history for my own account.</p>
+            <p>Microsoft Azure hosts this data in Sweden. The portability connection cannot publish comments. MyAgents does not send the imported network lists to OpenAI.</p>
             <ul class="ps-4">
               <li class="mb-2"><strong>Imported links</strong> are available for review for 24 hours after import. MyAgents removes them during the next scheduled cleanup.</li>
-              <li><strong>Manually reviewed summaries</strong> are kept for up to 30 days from publication.</li>
+              <li class="mb-2"><strong>Manually reviewed summaries</strong> are kept for up to 30 days from publication.</li>
+              <li>
+                <strong>Network checks</strong> compare coded profile identifiers to help identify direct connections and avoid duplicate invitations. MyAgents replaces the daily list and removes
+                expired identifiers at the next cleanup after 24 hours. An invitation alone does not establish a connection.
+              </li>
             </ul>
-            <p>You can disconnect LinkedIn and delete imported data from your MyAgents dashboard.</p>
+            <p>I can switch off these imports and clear the imported data in my dashboard. You can also <a href="#disconnect" class="text-body text-decoration-underline">request deletion</a>.</p>
+          </section>
+          <section id="engagement" aria-labelledby="engagement-title" class="my-4">
+            <h2 class="h3" id="engagement-title">MyAgents Engagement</h2>
+            <p>My aim is to stay in touch with existing professional contacts through conversations about our work. I do not use this feature to find new customers.</p>
+            <p>
+              <strong>Current status.</strong> The feed trial has ended. Automatic post selection and publishing via the LinkedIn Comments API are inactive. Today I publish comments myself on
+              LinkedIn. People who can see the post may see my comment and personal profile.
+            </p>
+            <p>
+              <strong>Legal basis under review.</strong> I am assessing whether Future CX can rely on its legitimate interest in maintaining professional relationships under Article 6(1)(f) of the
+              GDPR. This review covers the use of other people’s data in the earlier trial and the proposed automated selection and API publication. My permission to access my own LinkedIn account
+              does not give consent on anyone else’s behalf.
+            </p>
+            <h3 class="h5">Proposed approach for future replies</h3>
+            <p>
+              A read-only browser connected to MyAgents through the Model Context Protocol (MCP) would scan posts visible in my personal LinkedIn feed. It would use post text, author profile links,
+              connection indicators and network checks to select original posts by first-degree contacts. This screening would also process posts that never reach my inbox.
+            </p>
+            <p>
+              I would review each proposed reply myself. Only after I choose <strong>Approve &amp; Post</strong> for a specific reply would MyAgents send LinkedIn my member identifier, the target post
+              identifier and the exact text I approve. The comment would appear under my personal profile. The browser that selects posts would have no publishing role.
+            </p>
+            <p>
+              If I need help with wording, I would use only my own words or a general question that does not identify anyone else. If the context could reveal who you are, I would write the reply
+              myself.
+            </p>
+            <p>
+              <strong>Your right to object</strong> — You can ask me to stop using your data for this purpose by emailing
+              <a class="text-body text-decoration-underline" href="mailto:m.van.deel@futurecx.nl">m.van.deel@futurecx.nl</a>. You do not need a MyAgents account.
+            </p>
+            <h3 class="h5">What happened during the earlier trial</h3>
+            <p>
+              In a limited trial, a browser signed in to my personal LinkedIn account read posts visible in my feed. MyAgents used author profile links, connection labels and network checks to select
+              original posts by direct contacts. It tried to exclude ads, reposts and activity such as likes and comments. The encrypted browser session was usable for up to 24 hours.
+            </p>
+            <h3 class="h5">How the trial generated drafts</h3>
+            <p>
+              MyAgents sent selected post text and a short description of my professional perspective to OpenAI to draft replies. It tried to remove the author’s name, links, email addresses and phone
+              numbers first. The remaining text could still identify people. MyAgents requested that OpenAI disable response storage.
+              <a class="text-body text-decoration-underline" href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI’s data controls</a>
+              explain how safety logs may still contain content, normally for up to 30 days.
+            </p>
+            <h3 class="h5">Trial storage and deletion</h3>
+            <p>
+              MyAgents stores the author’s display name, visible post text, a direct link when available and my draft in Azure in Sweden. After seven days the item leaves the inbox. The next cleanup
+              clears these fields. Coded identifiers, review decisions, feedback notes and technical records can persist beyond that period to prevent duplicates and keep a history of my decisions.
+            </p>
+            <p>
+              If your post was involved, you can <a class="text-body text-decoration-underline" href="#disconnect">contact me about your data</a> without connecting an account. A post link can help me
+              locate the record. Please leave out private messages and sign-in details.
+            </p>
           </section>
           <div class="bg-secondary rounded-3 p-4 my-4" id="disconnect">
             <h2 class="h4">Disconnect LinkedIn or delete your data</h2>
@@ -71,7 +124,7 @@
             <p>
               Removing access may leave existing copies of your data in the app. To request deletion, email
               <a class="text-body text-decoration-underline" href="mailto:m.van.deel@futurecx.nl?subject=LinkedIn%20data%20deletion">m.van.deel@futurecx.nl</a>
-              with the app name and the email address you use for it. Never send a password, sign-in code or access token.
+              with the app name and the email address you use for it, or a link to your post if you don’t use the app. Never send a password, sign-in code or access token.
             </p>
             <a class="btn btn-primary" href="mailto:m.van.deel@futurecx.nl?subject=LinkedIn%20data%20deletion">Request data deletion</a>
           </div>
@@ -94,8 +147,8 @@
             </li>
           </ul>
           <p>
-            The permissions vary by app. I rely on your consent to access LinkedIn data for the purposes described when you connect. You can withdraw consent at any time using the steps above.
-            Withdrawal does not affect earlier lawful processing.
+            The permissions vary by app. When you choose to connect your account, I rely on your consent to access your own data for the purposes described when you connect. You can withdraw consent
+            at any time using the steps above. Withdrawal does not affect earlier lawful processing.
           </p>
           <h2 class="h3 mt-5">Who receives your data</h2>
           <p>
